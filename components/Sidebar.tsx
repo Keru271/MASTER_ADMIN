@@ -60,6 +60,7 @@ export function Sidebar({ mobileOpen = false, onCloseMobile }: SidebarProps) {
         { label: "Global Stores", href: "/stores", icon: Store },
         { label: "User Management", href: "/users", icon: Users },
         { label: "Appeals & Inquiries", href: "/queries", icon: HelpCircle },
+        { label: "Pipeline & Acquisition", href: "/analytics", icon: Activity },
         { label: "Ping Status", href: "/ping", icon: Activity },
       ],
     },
