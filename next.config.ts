@@ -23,7 +23,11 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
-        hostname: "images.unsplash.com",
+        hostname: "d3np7brhs8m17p.cloudfront.net",
+      },
+      {
+        protocol: "https",
+        hostname: "**.cloudfront.net",
       },
       {
         protocol: "http",
