@@ -19,6 +19,8 @@ import {
   ChevronDown,
   GitBranch,
   Rocket,
+  HardDrive,
+  Building2,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { PWAInstallButton } from "@/components/PWAInstallButton";
@@ -72,6 +74,9 @@ export function Sidebar({ mobileOpen = false, onCloseMobile }: SidebarProps) {
         { label: "Pricing Tiers", href: "/pricing", icon: CreditCard },
         { label: "Marketplace Themes", href: "/templates", icon: Palette },
         { label: "Deployments Hub", href: "/deployments", icon: Rocket },
+        { label: "Operations & Backups", href: "/operations", icon: HardDrive },
+        { label: "Tenant Migrations", href: "/migrations", icon: GitBranch },
+        { label: "B2B Wholesale", href: "/b2b", icon: Building2 },
         { label: "Notifications", href: "/notifications", icon: Bell },
         { label: "System Settings", href: "/settings", icon: Settings },
       ],
@@ -132,7 +137,7 @@ export function Sidebar({ mobileOpen = false, onCloseMobile }: SidebarProps) {
                 <ShieldAlert className="w-6 h-6" />
               </div>
               <div>
-                <h1 className="font-bold text-slate-100 text-lg tracking-tight">CMS Admin</h1>
+                <h1 className="font-bold text-slate-100 text-lg tracking-tight">miordr Admin</h1>
                 <p className="text-xs text-indigo-400 font-medium">Master Control Panel</p>
               </div>
             </div>
