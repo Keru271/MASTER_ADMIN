@@ -401,7 +401,7 @@ export default function DeploymentsHubPage() {
             <div>
               <div className="flex items-center gap-2.5 flex-wrap">
                 <h1 className="text-2xl font-black text-slate-100 tracking-tight">
-                  OmniStore CI/CD Deployments Hub
+                  miordr CI/CD Deployments Hub
                 </h1>
                 <span className="px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px] font-extrabold uppercase tracking-wide flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />

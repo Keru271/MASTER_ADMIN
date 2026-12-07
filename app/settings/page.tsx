@@ -84,13 +84,13 @@ export default function StoreSettingsPage() {
   >("general");
 
   const [form, setForm] = useState<StoreSettingsData>({
-    name: "My OmniStore",
-    legalBusinessName: "OmniStore Global LLC",
+    name: "My miordr",
+    legalBusinessName: "miordr Global LLC",
     slug: "my-store",
     description: "Premium Multi-Tenant E-Commerce Storefront",
     status: "ACTIVE",
     unitSystem: "METRIC",
-    contactEmail: "support@omnistore.com",
+    contactEmail: "support@miordr.com",
     contactPhone: "+1 (800) 555-0199",
     addressStreet: "100 Innovation Way, Suite 400",
     addressCity: "San Francisco",
@@ -117,7 +117,7 @@ export default function StoreSettingsPage() {
     notifyOrderShipped: true,
     notifyAbandonedCart: true,
     customerAccountsMode: "OPTIONAL",
-    seoSiteTitle: "OmniStore | Premium Digital Storefront",
+    seoSiteTitle: "miordr | Premium Digital Storefront",
     seoMetaDescription: "Shop top-rated gadgets and lifestyle apparel with fast global shipping.",
     seoCanonicalUrl: "https://mybrand.com",
     security2FA: true,
@@ -726,7 +726,7 @@ export default function StoreSettingsPage() {
               <div className="p-4 bg-slate-950 border border-slate-800 rounded-2xl flex items-center justify-between">
                 <div>
                   <div className="font-bold text-slate-100 text-sm">Primary Subdomain</div>
-                  <div className="text-xs font-mono text-indigo-400">https://{form.slug}.omnistore.internal</div>
+                  <div className="text-xs font-mono text-indigo-400">https://{form.slug}.miordr.internal</div>
                 </div>
                 <span className="bg-emerald-500/20 text-emerald-400 font-mono text-[10px] font-bold px-3 py-1 rounded-full uppercase">
                   ACTIVE

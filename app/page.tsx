@@ -928,7 +928,7 @@ export default function MasterAdminDashboardPage() {
                         </button>
 
                         <a
-                          href={`mailto:${item.ownerEmail}?subject=OmniStore Payment Reminder for ${encodeURIComponent(item.storeName)}&body=Dear ${encodeURIComponent(item.ownerName)}, your subscription payment of ${encodeURIComponent(formatPrice(item.amount, item.currency))} for plan ${item.tierName} is currently pending.`}
+                          href={`mailto:${item.ownerEmail}?subject=miordr Payment Reminder for ${encodeURIComponent(item.storeName)}&body=Dear ${encodeURIComponent(item.ownerName)}, your subscription payment of ${encodeURIComponent(formatPrice(item.amount, item.currency))} for plan ${item.tierName} is currently pending.`}
                           className="p-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-all inline-flex items-center"
                           title="Send Email Reminder"
                         >

@@ -110,7 +110,7 @@ export async function GET(req: NextRequest) {
 export async function PUT(req: NextRequest) {
   try {
     const body = await req.json().catch(() => ({}));
-    const siteName = body.siteName || "omnistore-storefront";
+    const siteName = body.siteName || "miordr-storefront";
     const statusType = body.statusType || "ready"; // 'ready', 'building', 'error'
 
     const simulatedPayload = {

@@ -603,14 +603,14 @@ export default function NotificationsPage() {
                     {activeChannel === "EMAIL" && (
                       <div className="bg-slate-950 border border-slate-800 rounded-2xl p-4 space-y-3 font-sans shadow-lg">
                         <div className="text-xs text-slate-400 border-b border-slate-800 pb-2">
-                          <div><strong className="text-slate-200">From:</strong> store@omnistore.internal</div>
+                          <div><strong className="text-slate-200">From:</strong> store@miordr.internal</div>
                           <div><strong className="text-slate-200">Subject:</strong> {currentConfig.subjectTemplate || "Subject Preview"}</div>
                         </div>
                         <div className="text-xs text-slate-300 leading-relaxed whitespace-pre-line">
                           {currentConfig.emailBodyTemplate?.replace(/\{\{customer_name\}\}/g, "John Doe")
                             .replace(/\{\{order_number\}\}/g, "ORD-8942")
                             .replace(/\{\{total_amount\}\}/g, "$128.50")
-                            .replace(/\{\{store_name\}\}/g, "OmniStore") || "Email body preview"}
+                            .replace(/\{\{store_name\}\}/g, "miordr") || "Email body preview"}
                         </div>
                       </div>
                     )}
@@ -622,7 +622,7 @@ export default function NotificationsPage() {
                           {currentConfig.smsBodyTemplate?.replace(/\{\{customer_name\}\}/g, "John")
                             .replace(/\{\{order_number\}\}/g, "ORD-8942")
                             .replace(/\{\{total_amount\}\}/g, "$128.50")
-                            .replace(/\{\{store_name\}\}/g, "OmniStore")
+                            .replace(/\{\{store_name\}\}/g, "miordr")
                             .replace(/\{\{tracking_url\}\}/g, "https://omni.link/t8942") || "SMS preview"}
                         </div>
                       </div>
@@ -637,7 +637,7 @@ export default function NotificationsPage() {
                           {currentConfig.whatsAppTemplate?.replace(/\{\{customer_name\}\}/g, "John")
                             .replace(/\{\{order_number\}\}/g, "ORD-8942")
                             .replace(/\{\{total_amount\}\}/g, "$128.50")
-                            .replace(/\{\{store_name\}\}/g, "OmniStore")
+                            .replace(/\{\{store_name\}\}/g, "miordr")
                             .replace(/\{\{tracking_url\}\}/g, "https://omni.link/t8942") || "WhatsApp preview"}
                         </div>
                       </div>
@@ -651,7 +651,7 @@ export default function NotificationsPage() {
                         <div className="text-slate-200 leading-snug">
                           {currentConfig.pushBodyTemplate?.replace(/\{\{customer_name\}\}/g, "John")
                             .replace(/\{\{order_number\}\}/g, "ORD-8942")
-                            .replace(/\{\{store_name\}\}/g, "OmniStore") || "Push notification preview"}
+                            .replace(/\{\{store_name\}\}/g, "miordr") || "Push notification preview"}
                         </div>
                       </div>
                     )}
