@@ -12,7 +12,6 @@ import {
   Palette,
   Bell,
   Settings,
-  ShieldAlert,
   HelpCircle,
   LogOut,
   X,
@@ -132,14 +131,13 @@ export function Sidebar({ mobileOpen = false, onCloseMobile }: SidebarProps) {
         <div className="flex-1 flex flex-col min-h-0">
           {/* Brand Header */}
           <div className="p-5 sm:p-6 border-b border-slate-800 flex items-center justify-between shrink-0">
-            <div className="flex items-center gap-3">
-              <div className="bg-indigo-600 text-white p-2 rounded-xl flex items-center justify-center shadow-lg shadow-indigo-600/30">
-                <ShieldAlert className="w-6 h-6" />
-              </div>
-              <div>
-                <h1 className="font-bold text-slate-100 text-lg tracking-tight">miordr Admin</h1>
-                <p className="text-xs text-indigo-400 font-medium">Master Control Panel</p>
-              </div>
+            <div className="flex flex-col gap-1.5">
+              <img
+                src="/miordr-logo.png"
+                alt="miordr Admin"
+                className="h-8 w-auto object-contain bg-white rounded-lg px-2.5 py-1 self-start shadow-sm"
+              />
+              <p className="text-xs text-indigo-400 font-medium pl-0.5">Master Control Panel</p>
             </div>
 
             {/* Mobile Close Button */}
