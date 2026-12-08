@@ -127,6 +127,8 @@ export default function StoreSettingsPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState("");
+  const [checkoutUrl, setCheckoutUrl] = useState("https://checkout-miordr.netlify.app");
+  const [savingCheckoutUrl, setSavingCheckoutUrl] = useState(false);
 
   useEffect(() => {
     loadStores();
@@ -150,12 +152,41 @@ export default function StoreSettingsPage() {
 
   const loadStoreSettings = async (storeId: string) => {
     try {
-      const data = await fetchApi<StoreSettingsData>(`/seo/stores/${storeId}`);
+      const [data, checkoutUrlRes] = await Promise.all([
+        fetchApi<StoreSettingsData>(`/seo/stores/${storeId}`),
+        fetchApi<{ checkout_url?: string }>(`/admin/checkout-url?storeId=${storeId}`).catch(() => null),
+      ]);
       if (data) {
         setForm((prev) => ({ ...prev, ...data }));
       }
+      if (checkoutUrlRes?.checkout_url) {
+        setCheckoutUrl(checkoutUrlRes.checkout_url);
+      }
     } catch (err) {
       console.error("Failed to load store settings:", err);
+    }
+  };
+
+  const handleSaveCheckoutUrl = async () => {
+    if (!checkoutUrl.trim()) return;
+    setSavingCheckoutUrl(true);
+    try {
+      const res = await fetchApi<{ checkout_url?: string }>("/admin/checkout-url", {
+        method: "PUT",
+        body: JSON.stringify({
+          storeId: selectedStoreId || undefined,
+          checkout_url: checkoutUrl.trim(),
+        }),
+      });
+      if (res?.checkout_url) {
+        setCheckoutUrl(res.checkout_url);
+      }
+      setToast("Hosted Checkout URL updated successfully!");
+      setTimeout(() => setToast(""), 4000);
+    } catch (err) {
+      console.error("Failed to save checkout URL:", err);
+    } finally {
+      setSavingCheckoutUrl(false);
     }
   };
 
@@ -459,6 +490,32 @@ export default function StoreSettingsPage() {
                   <div className="text-xs text-slate-400">Allow buyers to add custom gift notes or delivery instructions</div>
                 </div>
               </label>
+
+              <div className="p-4 bg-slate-950 border border-slate-800 rounded-2xl space-y-3">
+                <div>
+                  <div className="font-semibold text-slate-200 text-sm">Hosted Checkout URL (Global / Store)</div>
+                  <div className="text-xs text-slate-400">
+                    Served via encrypted config API to storefronts when Checkout Redirection is enabled in Store CMS
+                  </div>
+                </div>
+                <div className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="url"
+                    value={checkoutUrl}
+                    onChange={(e) => setCheckoutUrl(e.target.value)}
+                    placeholder="https://checkout-miordr.netlify.app"
+                    className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 focus:outline-none focus:border-indigo-500"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleSaveCheckoutUrl}
+                    disabled={savingCheckoutUrl}
+                    className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold transition-colors"
+                  >
+                    {savingCheckoutUrl ? "Saving..." : "Save Checkout URL"}
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         )}
