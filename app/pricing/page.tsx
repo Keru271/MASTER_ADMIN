@@ -508,10 +508,6 @@ export default function PricingTiersPage() {
                     <span className="font-bold text-slate-200">{tier.maxStaff || 1} Seats</span>
                   </div>
                   <div className="flex items-center justify-between">
-                    <span className="text-slate-400">Platform Fee:</span>
-                    <span className="font-bold text-emerald-400">{tier.transactionFeePercent}%</span>
-                  </div>
-                  <div className="flex items-center justify-between">
                     <span className="text-slate-400">Custom Domain:</span>
                     <span className="font-bold">
                       {tier.customDomainAllowed ? (
@@ -803,8 +799,8 @@ export default function PricingTiersPage() {
                 </div>
               </div>
 
-              {/* Quotas & Platform Fee */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {/* Quotas */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-[11px] font-bold text-slate-400 mb-1">
                     Max Products (-1 for Unlimited)
@@ -825,19 +821,6 @@ export default function PricingTiersPage() {
                     type="number"
                     value={formData.maxStaff}
                     onChange={(e) => setFormData({ ...formData, maxStaff: Number(e.target.value) })}
-                    className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-[11px] font-bold text-slate-400 mb-1">
-                    Platform Fee (%)
-                  </label>
-                  <input
-                    type="number"
-                    step="0.1"
-                    value={formData.transactionFeePercent}
-                    onChange={(e) => setFormData({ ...formData, transactionFeePercent: Number(e.target.value) })}
                     className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-100 text-sm focus:outline-none focus:border-indigo-500"
                   />
                 </div>
