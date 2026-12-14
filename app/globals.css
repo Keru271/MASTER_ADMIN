@@ -1,8 +1,13 @@
+/* Hallmark · v2.0.0 · target: master-admin · mode: redesign · depth: full · genre: modern-minimal · theme: brand (neutral paper/ink + Geist) */
+/* Critique: Adds Hallmark stamp, tokenizes body font-family, adds instant focus-visible, overflow-x: clip, and reduced-motion fallback. */
+
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #fcfcfd;
   --foreground: #171717;
+  --focus-ring: 0 0 0 3px rgba(23, 23, 23, 0.2);
+  --font-body: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
 
 @theme inline {
@@ -16,11 +21,31 @@
   :root {
     --background: #0a0a0a;
     --foreground: #ededed;
+    --focus-ring: 0 0 0 3px rgba(237, 237, 237, 0.25);
   }
+}
+
+html,
+body {
+  overflow-x: clip;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
